@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSME Connect Afghanistan</title>
+
+<!-- Google Sign-In -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f5f7fa;
+}
+
+/* HEADER */
+header {
+    background: #1f4e79;
+    color: white;
+    padding: 12px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 50px;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c');
+    color: white;
+}
+
+/* SEARCH */
+.search-box input {
+    padding: 10px;
+    width: 300px;
+}
+.search-box button {
+    padding: 10px;
+    background: blue;
+    color: white;
+    border: none;
+}
+
+/* ACTIONS */
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px;
+}
+.actions button {
+    padding: 10px 20px;
+    background: #2d89ef;
+    color: white;
+    border: none;
+}
+
+/* LAYOUT */
+.container {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 15px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+/* SIDEBAR */
+.sidebar {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+/* LOGIN MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    background: rgba(0,0,0,0.6);
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+.modal-content {
+    background: white;
+    padding: 20px;
+    margin: 10% auto;
+    width: 300px;
+    text-align: center;
+}
+.modal input {
+    width: 90%;
+    padding: 8px;
+    margin: 5px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    background: #1f4e79;
+    color: white;
+    padding: 10px;
+}
+</style>
+
+<script>
+// NORMAL LOGIN (DEMO)
+function openLogin() {
+    document.getElementById("loginModal").style.display = "block";
+}
+function closeLogin() {
+    document.getElementById("loginModal").style.display = "none";
+}
+function loginUser() {
+    alert("Login Successful (Demo)");
+    closeLogin();
+}
+
+// GOOGLE LOGIN
+function handleCredentialResponse(response) {
+    const data = parseJwt(response.credential);
+
+    document.getElementById("userInfo").innerHTML =
+        "Welcome, " + data.name;
+
+    alert("Logged in as " + data.name);
+}
+
+// Decode JWT
+function parseJwt(token) {
+    let base64Url = token.split('.')[1];
+    let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    let jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+    return JSON.parse(jsonPayload);
+}
+</script>
+
+</head>
+
+<body>
+
+<header>
+    <h2>MSME CONNECT</h2>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Schemes</a>
+        <a href="#">Apply</a>
+        <a href="#">Track</a>
+        <a href="#">Help</a>
+    </nav>
+
+    <!-- Google Login -->
+    <div id="g_id_onload"
+         data-client_id="YOUR_GOOGLE_CLIENT_ID"
+         data-callback="handleCredentialResponse">
+    </div>
+
+    <div class="g_id_signin"></div>
+</header>
+
+<section class="hero">
+    <h1>Access Government Schemes in Afghanistan</h1>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search schemes...">
+        <button>Search</button>
+    </div>
+
+    <p id="userInfo"></p>
+</section>
+
+<div class="actions">
+    <button>Find Schemes</button>
+    <button onclick="openLogin()">Manual Login</button>
+    <button>Track Status</button>
+</div>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div>
+        <div class="cards">
+            <div class="card">
+                <h3>Subsidy for Machines</h3>
+                <p>20% subsidy</p>
+            </div>
+
+            <div class="card">
+                <h3>Low Interest Loan</h3>
+                <p>Up to Afs 1 Million</p>
+            </div>
+
+            <div class="card">
+                <h3>Technology Upgrade</h3>
+                <p>Modernization support</p>
+            </div>
+
+            <div class="card">
+                <h3>Marketing Scheme</h3>
+                <p>Trade support</p>
+            </div>
+        </div>
+
+        <div class="cards" style="margin-top:20px;">
+            <div class="card">
+                <h3>Announcements</h3>
+                <p>March 2026 Deadline</p>
+            </div>
+
+            <div class="card">
+                <h3>Support</h3>
+                <p>Chat with Experts</p>
+            </div>
+
+            <div class="card">
+                <h3>FAQs</h3>
+                <p>Help Center</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="sidebar">
+        <h3>Market Prices</h3>
+        <p>Steel: Afs 77/kg</p>
+        <p>Copper: Afs 913/kg</p>
+
+        <h3>Status</h3>
+        <p>Application: In Review</p>
+
+        <h3>Contact</h3>
+        <p>📞 0200-XXX-XXXX</p>
+        <p>📧 info@msmeconnect.af</p>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 MSME Connect | Afghanistan Initiative
+</footer>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <h3>Manual Login</h3>
+        <input type="text" placeholder="Username"><br>
+        <input type="password" placeholder="Password"><br>
+        <button onclick="loginUser()">Login</button><br><br>
+        <button onclick="closeLogin()">Close</button>
+    </div>
+</div>
+
+</body>
+</html>
